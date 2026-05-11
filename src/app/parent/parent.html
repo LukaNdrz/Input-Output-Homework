@@ -1,0 +1,24 @@
+<div class="parent">
+  <h2>Parent Component</h2>
+  <p>{{ parentText }}</p>
+
+  <div *ngIf="replyFromChild">
+    <strong>Child replied:</strong> {{ replyFromChild }}
+  </div>
+
+  <div *ngIf="greetingFromChild">
+    <strong>Greeting from child:</strong> {{ greetingFromChild }}
+  </div>
+
+  <label>Enter your name:
+    <input type="text" [(ngModel)]="userName" placeholder="Your name" />
+  </label>
+
+  <app-child
+    [message]="parentText"
+    [question]="question"
+    [name]="userName"
+    (replied)="onReply($event)"
+    (greeted)="onGreeting($event)">
+  </app-child>
+</div>
